@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 360px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      color: #1c1c1c;
+      background: #fafafa;
+    }
+    .header {
+      background: #1c1c1c;
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header svg { flex-shrink: 0; }
+    .header h1 { font-size: 14px; font-weight: 600; }
+    .body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    label { font-weight: 500; display: block; margin-bottom: 4px; color: #555; }
+    select, input[type="date"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d0d0d0;
+      border-radius: 6px;
+      font-size: 13px;
+      background: #fff;
+    }
+    select:focus, input:focus { outline: none; border-color: #3ecf8e; }
+    .row { display: flex; gap: 10px; }
+    .row > div { flex: 1; }
+    .format-row { display: flex; gap: 8px; }
+    .format-btn {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #d0d0d0;
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 13px;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .format-btn:hover { border-color: #3ecf8e; }
+    .format-btn.active { background: #3ecf8e; color: #fff; border-color: #3ecf8e; }
+    #download-btn {
+      width: 100%;
+      padding: 10px;
+      background: #3ecf8e;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    #download-btn:hover { background: #35b87d; }
+    #download-btn:disabled { background: #ccc; cursor: not-allowed; }
+    .status {
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      display: none;
+    }
+    .status.error { display: block; background: #fde8e8; color: #c53030; }
+    .status.success { display: block; background: #e6ffed; color: #1a7f37; }
+    .status.info { display: block; background: #e8f0fe; color: #1a56db; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <svg width="20" height="20" viewBox="0 0 109 113" fill="none">
+      <path d="M63.7076 110.284C60.8481 113.885 55.0502 111.912 54.9813 107.314L53.9738 40.0627L99.1935 40.0627C107.384 40.0627 111.952 49.5228 106.859 55.9374L63.7076 110.284Z" fill="url(#a)"/>
+      <path d="M63.7076 110.284C60.8481 113.885 55.0502 111.912 54.9813 107.314L53.9738 40.0627L99.1935 40.0627C107.384 40.0627 111.952 49.5228 106.859 55.9374L63.7076 110.284Z" fill="url(#b)" fill-opacity="0.2"/>
+      <path d="M45.317 2.07103C48.1765 -1.53037 53.9745 0.442937 54.0434 5.041L54.4849 72.2922H9.83113C1.64038 72.2922 -2.92775 62.8321 2.1655 56.4175L45.317 2.07103Z" fill="#3ECF8E"/>
+      <defs>
+        <linearGradient id="a" x1="53.9738" y1="54.974" x2="94.1635" y2="71.8295" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#249361"/><stop offset="1" stop-color="#3ECF8E"/>
+        </linearGradient>
+        <linearGradient id="b" x1="36.1558" y1="30.578" x2="54.4844" y2="65.0806" gradientUnits="userSpaceOnUse">
+          <stop/><stop offset="1" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <h1>Audit Log Exporter</h1>
+  </div>
+
+  <div class="body">
+    <div id="status" class="status"></div>
+
+    <div>
+      <label for="org-select">Organization</label>
+      <select id="org-select" disabled>
+        <option value="">Loading...</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="date-start">From</label>
+        <input type="date" id="date-start">
+      </div>
+      <div>
+        <label for="date-end">To</label>
+        <input type="date" id="date-end">
+      </div>
+    </div>
+
+    <div>
+      <label>Format</label>
+      <div class="format-row">
+        <button class="format-btn active" data-format="csv">CSV</button>
+        <button class="format-btn" data-format="jsonl">JSONL</button>
+        <button class="format-btn" data-format="json">JSON</button>
+      </div>
+    </div>
+
+    <button id="download-btn" disabled>Download Audit Logs</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
